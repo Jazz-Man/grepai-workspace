@@ -1,0 +1,48 @@
+# dependencies (bun install); the grepai settings of bun-types are tracked.
+# Each level is opened by hand: git cannot re-include a file below a directory
+# that is excluded, and the global gitignore excludes node_modules/.
+node_modules/*
+!node_modules/
+!node_modules/bun-types/
+node_modules/bun-types/*
+!node_modules/bun-types/.grepai/
+node_modules/bun-types/.grepai/*
+!node_modules/bun-types/.grepai/config.yaml
+
+# output
+out
+dist
+*.tgz
+
+# code coverage
+coverage
+*.lcov
+
+# logs
+logs
+_.log
+report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
+
+# dotenv environment variable files
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+
+# caches
+.eslintcache
+.cache
+*.tsbuildinfo
+
+# IntelliJ based IDEs
+.idea
+
+# Finder (MacOS) folder config
+.DS_Store
+
+# grepai: the settings of the bun-sh-doc workspace project are tracked, the
+# rest of the folder is index state
+.grepai/*
+!.grepai/config.yaml
+!.grepaiignore

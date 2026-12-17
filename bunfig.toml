@@ -1,0 +1,19 @@
+logLevel = "debug" # "debug" | "warn" | "error"
+telemetry = false
+
+[install.lockfile]
+save = true
+
+[install]
+exact = true
+optional = true
+dev = true
+peer = true
+auto = "auto"
+
+
+[run]
+# equivalent to `bun --bun` for all `bun run` commands
+bun = true
+silent = true
+noOrphans = true

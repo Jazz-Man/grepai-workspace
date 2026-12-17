@@ -1,0 +1,83 @@
+version: 1
+embedder:
+    provider: ollama
+    model: bge-m3
+    endpoint: http://localhost:11434
+    dimensions: 1024
+    parallelism: 4
+store:
+    backend: gob
+chunking:
+    size: 512
+    overlap: 50
+    strategy: ast
+framework_processing:
+    enabled: true
+    mode: auto
+    node_path: node
+    frameworks:
+        vue:
+            enabled: true
+        svelte:
+            enabled: false
+        astro:
+            enabled: false
+        solid:
+            enabled: false
+watch:
+    debounce_ms: 500
+    last_index_time: 2026-12-16T14:48:17.783734+02:00
+    rpg_persist_interval_ms: 1000
+    rpg_derived_debounce_ms: 300
+    rpg_full_reconcile_interval_sec: 300
+    rpg_max_dirty_files_per_batch: 128
+search:
+    boost:
+        enabled: true
+        penalties:
+            - pattern: "/tests/"
+              factor: 0.5
+            - pattern: "__tests__"
+              factor: 0.5
+            - pattern: ".test."
+              factor: 0.5
+            - pattern: ".spec."
+              factor: 0.5
+            - pattern: ".md"
+              factor: 0.6
+        bonuses: []
+    hybrid:
+        enabled: true
+        k: 60
+    dedup:
+        enabled: true
+trace:
+    enabled_languages:
+        - .ts
+        - .tsx
+        - .js
+        - .jsx
+rpg:
+    enabled: true
+    feature_mode: local
+    drift_threshold: 0.35
+    max_traversal_depth: 3
+    llm_provider: ollama
+    llm_endpoint: http://localhost:11434/v1
+    llm_timeout_ms: 8000
+    feature_group_strategy: sample
+ignore:
+    - .git
+    - .grepai
+    - .claude
+    - .agents
+    - .zed
+    - .vscode
+    - AGENTS.md
+    - docs/lint/
+    - docs/format/
+    - /CLAUDE.md
+    - /README.md
+    - /package.json
+    - /bun.lock
+external_gitignore: ~/.gitignore
